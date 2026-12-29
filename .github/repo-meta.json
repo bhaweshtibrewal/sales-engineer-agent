@@ -1,0 +1,27 @@
+{
+  "description": "Sales Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "sales-engineering",
+    "presales",
+    "solutions-engineering",
+    "demo",
+    "technical-discovery",
+    "security-questionnaire",
+    "onboarding",
+    "integrations",
+    "b2b-sales",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

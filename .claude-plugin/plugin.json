@@ -1,0 +1,12 @@
+{
+  "name": "sales-engineer-agent",
+  "description": "An AI sales engineer. Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires. Also writes pilot success plans, runs RFP and questionnaire intake against the answer bank and answers technical objections with what ships today. Use it when a deal needs a technical demo, an integration check, a security questionnaire or setup help.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/sales-engineer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/sales-engineer-agent",
+  "license": "Apache-2.0",
+  "keywords": ["sales", "agent skill", "xtarvrse"]
+}

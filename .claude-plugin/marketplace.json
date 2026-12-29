@@ -1,0 +1,14 @@
+{
+  "name": "sales-engineer-agent",
+  "description": "An AI sales engineer. Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires. Also writes pilot success plans, runs RFP and questionnaire intake against the answer bank and answers technical objections with what ships today. Use it when a deal needs a technical demo, an integration check, a security questionnaire or setup help.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "sales-engineer-agent",
+      "source": "./",
+      "description": "An AI sales engineer. Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires. Also writes pilot success plans, runs RFP and questionnaire intake against the answer bank and answers technical objections with what ships today. Use it when a deal needs a technical demo, an integration check, a security questionnaire or setup help."
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 ---
 name: sales-engineer-agent
 description: >-
-  An AI sales engineer. Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires. Also writes pilot success plans, runs RFP and questionnaire intake against the answer bank and answers technical objections with what ships today. Use it when a deal needs a technical demo, an integration check, a security questionnaire or setup help.
+  Use when a deal needs a technical answer: planning tomorrow's demo for a buyer who uses Slack and Jira, checking whether their tool can connect to yours and what counts as proof, filling in a security questionnaire, answering where data is stored or whether you hold SOC 2 or setting up a new trial. Also for a pilot success plan, an RFP intake and a reply to a technical objection that says only what ships today. Plans demos with run sheets, keeps a sourced answer bank and checks every answer against its source before it goes out. Not for call briefs and follow-ups (use account-executive-agent) or the security review itself (use security-lead-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/sales-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Sales Engineer Agent
@@ -152,8 +152,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `sales-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/sales-engineer-agent and opens a pull request that adds the
-  text to `skills/sales-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/sales-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

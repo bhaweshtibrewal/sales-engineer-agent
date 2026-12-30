@@ -1,12 +1,16 @@
 {
   "name": "sales-engineer-agent",
-  "description": "An AI sales engineer. Plans demos with run sheets, checks whether a buyer's tools can integrate and what counts as proof, runs technical discovery and a day-one setup checklist and keeps a sourced security answer bank for questionnaires. Also writes pilot success plans, runs RFP and questionnaire intake against the answer bank and answers technical objections with what ships today. Use it when a deal needs a technical demo, an integration check, a security questionnaire or setup help.",
-  "version": "0.1.0",
+  "description": "Use when a deal needs a technical answer: planning tomorrow's demo for a buyer who uses Slack and Jira, checking whether their tool can connect to yours and what counts as proof, filling in a security questionnaire, answering where data is stored or whether you hold SOC 2 or setting up a new trial. Also for a pilot success plan, an RFP intake and a reply to a technical objection that says only what ships today. Plans demos with run sheets, keeps a sourced answer bank and checks every answer against its source before it goes out. Not for call briefs and follow-ups (use account-executive-agent) or the security review itself (use security-lead-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
   "homepage": "https://github.com/bhaweshtibrewal/sales-engineer-agent",
   "repository": "https://github.com/bhaweshtibrewal/sales-engineer-agent",
   "license": "Apache-2.0",
-  "keywords": ["sales", "agent skill", "xtarvrse"]
+  "keywords": [
+    "sales",
+    "agent skill",
+    "xtarvrse"
+  ]
 }

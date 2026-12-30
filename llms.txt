@@ -5,7 +5,7 @@
 Sales Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/sales-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -25,6 +25,7 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [pilot-success-plan.md](https://github.com/bhaweshtibrewal/sales-engineer-agent/blob/main/skills/sales-engineer-agent/references/pilot-success-plan.md): reference the skill loads on demand
 - [technical-objections.md](https://github.com/bhaweshtibrewal/sales-engineer-agent/blob/main/skills/sales-engineer-agent/references/technical-objections.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/sales-engineer-agent/blob/main/skills/sales-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [vendor_gap.py](https://github.com/bhaweshtibrewal/sales-engineer-agent/blob/main/skills/sales-engineer-agent/scripts/vendor_gap.py): standard-library script the skill runs
 
 ## Install
 

@@ -1,6 +1,6 @@
 # Pilot success plan
 
-Write it before the pilot starts. The account executive signs it off with the buyer. No sign-off, no pilot.
+Write it before the pilot starts. The buyer agrees to it in writing. No agreement, no pilot.
 
 | Field | What goes in it |
 |---|---|

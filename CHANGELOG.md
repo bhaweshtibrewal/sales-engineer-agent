@@ -2,6 +2,15 @@
 
 All notable changes to Sales Engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/security-answer-bank.md` is filled. 40 questions, each with where to look, an honest answer when you have it,
+  an honest answer when you do not and the cheapest step that closes the gap. Sources read on 31 December 2026.
+- New: `scripts/vendor_gap.py` compares the vendors in your code with your privacy page. It never opens a real `.env` file and
+  never prints a value. Tests included.
+- Changed: a founder with no security team is the default. Gaps no longer go to roles a small company does not have.
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

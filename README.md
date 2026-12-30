@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/sales-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/sales-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -23,11 +23,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+**A buyer sends a security form and you have no SOC 2. What do you answer?** Forty questions come with where to look in your
+own code, an honest answer when you have it, an honest answer when you do not and the cheapest step that closes the gap.
+And before you point at your privacy page:
+
+```text
+$ python3 scripts/vendor_gap.py --repo scripts/sample-app --page scripts/sample-app/privacy.txt
+IN YOUR CODE, NOT ON YOUR PAGE
+  Google Analytics     usually gets: what visitors do. Seen in index.html
+  OpenAI               usually gets: what users type. Seen in package.json
+  PostHog              usually gets: what users do. Seen in package.json
+```
+
+Shortened. It never opens a real `.env` file and never prints a value. Run it inside `skills/sales-engineer-agent/`.
+
 <h3>Questions sorted by who can answer</h3>
 
 <img align="right" src="assets/row-1.svg" alt="Questions sorted by who can answer: quoted from the worked example" width="470">
 
-Each question maps to a sourced answer or goes to the person who owns it, with the gaps listed for the account executive.
+Each question maps to a sourced answer or goes on a list of open points, and nothing is answered by guess.
 
 <br clear="all">
 
@@ -58,10 +72,11 @@ The Sales Engineer agent handles the technical side of a deal with answers you c
 2. **Integration checks.** How a buyer's tool connects and what counts as proof.
 3. **Technical discovery.** Tools, data flows, private data and irreversible actions, per company.
 4. **Day-one setup.** A checklist that gets a trial running cleanly.
-5. **Security answer bank.** A sourced template for questionnaires, filled from your own code and pages.
-6. **Pilot success plans.** Criteria in the buyer's words, measures, dates and a stop rule, signed off first.
-7. **RFP intake.** Each question mapped to a bank row, gaps sent to security or legal, a draft with a gap list.
-8. **Technical objections.** What ships today, the workaround and "not shipped" said plainly.
+5. **Security answer bank.** 40 questions with two honest answers each, for a small product with no certificate.
+6. **Vendor check.** A script that finds companies in your code that your privacy page does not name.
+7. **Pilot success plans.** Criteria in the buyer's words, measures, dates and a stop rule, signed off first.
+8. **RFP intake.** Each question mapped to a bank row and a draft with the open points on top.
+9. **Technical objections.** What ships today, the workaround and "not shipped" said plainly.
 
 It writes Markdown files in your project. Every technical sentence names its source.
 
@@ -96,28 +111,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/sales-engineer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your docs, integration guides and live security pages, then asks who signs off security answers. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/sales-engineer-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. They are where earlier answers are kept, whether a test account may be used and how fast you answer. Skip any question, or say "reconfigure" later. No secrets are stored, only
+environment variable names.
 
 ## How it works
 
 1. The skill is one folder: `skills/sales-engineer-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers or capabilities.
-- Order of truth: code first, product docs second, the public legal and security pages third, guides last. Never memory and never a plan for something unbuilt.
-- Call an integration proven only with a recorded test.
 - State gaps in plain words ("we do not have that", "not shipped"). Never use "compliant", "secure" or "certified" as a bare claim.
+- A host's certificate covers the host. Never write it as yours.
+- Never answer from a similar row. Not checked today means "to confirm".
+- Call an integration proven only with a recorded test.
 
 </details>
 
@@ -267,6 +281,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/sales-engineer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/sales-engineer-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+skills/sales-engineer-agent/scripts/   the script the skill runs, with sample data beside it
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -284,6 +300,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/sales-engineer-agent   # the skills-ref package installs agentskills
 ```
 

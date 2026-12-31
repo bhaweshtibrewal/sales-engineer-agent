@@ -57,7 +57,7 @@ own code, an honest answer when you have it, an honest answer when you do not an
 And before you point at your privacy page:
 
 ```text
-$ python3 scripts/vendor_gap.py --repo scripts/sample-app --page scripts/sample-app/privacy.txt
+$ python3 scripts/vendor_gap.py --sample
 IN YOUR CODE, NOT ON YOUR PAGE
   Google Analytics     usually gets: what visitors do. Seen in index.html
   OpenAI               usually gets: what users type. Seen in package.json
@@ -91,7 +91,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/sales-engineer-agent
 cd sales-engineer-agent/skills/sales-engineer-agent
-python3 scripts/vendor_gap.py --repo scripts/sample-app --page scripts/sample-app/privacy.txt
+python3 scripts/vendor_gap.py --sample
 ```
 
 </details>

@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/sales-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Sales Engineer Agent
@@ -124,7 +124,7 @@ paths or secrets.
 ## References
 
 - `references/security-answer-bank.md`: 40 questions, each with where to look, two honest answers and the cheapest step.
-- `scripts/vendor_gap.py`: vendors in the code that the privacy page does not name. `scripts/sample-app/` is its sample.
+- `scripts/vendor_gap.py`: vendors in the code that the privacy page does not name. `--sample` reads the invented app in `scripts/sample-app/`.
 - `references/technical-objections.md`: common objections and how to answer them.
 - `references/integration-check-and-setup.md`: proving an integration, discovery and the setup checklist.
 - `references/demo-run-sheets.md`: checks before a call and three demo formats.

@@ -30,11 +30,12 @@ def run(files, page=PAGE):
 def test_sample_app():
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
-        rc = v.main(["--repo", str(S / "sample-app"), "--page", str(S / "sample-app/privacy.txt")])
+        rc = v.main(["--sample"])
     gap = out.getvalue().split("ON BOTH")[0]
     assert rc == 1
     assert [l.split("  ")[1] for l in gap.splitlines()[1:] if l.strip()] == ["Google Analytics", "OpenAI", "PostHog", "Resend", "Sentry"]
     assert "Mailchimp" in out.getvalue().split("NOT SEEN IN THE CODE")[1]
+    assert "Seen in .env.example" in gap  # the name with the dot is back
 
 
 def test_empty_page_and_empty_folder_compare_nothing():

@@ -2,6 +2,7 @@
 """Companies your code sends data to that your privacy page does not name. Standard library, no network, writes nothing.
 
 usage: vendor_gap.py --repo FOLDER --page privacy.txt
+       vendor_gap.py --sample       an invented app and its page, read from a temporary copy
 
 --repo  the folder with your code. Read are: package lists (package.json, requirements*.txt, pyproject.toml, Pipfile, Gemfile,
         go.mod, composer.json), the NAMES in .env.example, .env.sample and .env.template, hosting files such as vercel.json and
@@ -18,7 +19,9 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import sys
+import tempfile
 
 # name | usually gets | package names (a trailing * matches a prefix) | start of variable names | web addresses | also called
 VENDORS = [tuple(p.strip() for p in line.split("|")) for line in """
@@ -144,11 +147,28 @@ def on_page(text):
     return {v for v, words in names.items() if any(re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", text) for w in words)}, text
 
 
+def sample():
+    """The invented app. The crew's hub refuses a file name with a dot in front, so .env.example is env.example in the skill."""
+    kept = pathlib.Path(__file__).resolve().with_name("sample-app")
+    if not kept.is_dir():
+        print(f"vendor_gap: no folder at {kept}", file=sys.stderr)
+        return 2
+    with tempfile.TemporaryDirectory() as t:
+        app = pathlib.Path(shutil.copytree(kept, pathlib.Path(t, "app")))
+        (app / "env.example").rename(app / ".env.example")
+        return main(["--repo", str(app), "--page", str(app / "privacy.txt")])
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--repo", required=True)
-    ap.add_argument("--page", required=True)
+    ap.add_argument("--repo")
+    ap.add_argument("--page")
+    ap.add_argument("--sample", action="store_true", help="read the invented app instead of yours")
     a = ap.parse_args(argv)
+    if a.sample and (a.repo or a.page) or not a.sample and not (a.repo and a.page):
+        ap.error("give --repo and --page, or --sample alone")
+    if a.sample:
+        return sample()
     root = pathlib.Path(a.repo)
     try:
         listed, words = on_page(pathlib.Path(a.page).read_text(encoding="utf-8-sig"))

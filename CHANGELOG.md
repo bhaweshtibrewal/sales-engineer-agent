@@ -2,6 +2,11 @@
 
 All notable changes to Sales Engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: the crew's hub refused v0.5.0, because the sample app held a file whose name starts with a dot. It is `env.example` in the skill now and the script puts the dot back in a temporary copy.
+- New: `vendor_gap.py --sample` reads the invented app and its privacy page. Your own project is read as before, `.env.example` included.
+
 ## v0.5.0
 
 - New: `references/security-answer-bank.md` is filled. 40 questions, each with where to look, an honest answer when you have it,

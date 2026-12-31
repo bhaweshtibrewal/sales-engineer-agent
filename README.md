@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Sales Engineer Agent: Demos, technical discovery and a sourced security answer bank. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Sales Engineer Agent: A buyer sends a security form and you have no SOC 2. Know what to answer. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Sales Engineer Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>Answer a security questionnaire from sourced answers and see exactly which are gaps.</h3>
+<h3>A buyer sends a security form and you have no SOC 2. Know what to answer.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a buyer asks for daily audit log export, and the answer says what ships today and what does not." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of vendor_gap.py on an invented app: five vendors are in the code and not on the privacy page, one is only on the page." width="100%"></picture></p>
 
 </div>
 
@@ -23,27 +23,27 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Questions sorted by who can answer</h3>
+<h3>An honest answer when you do not have it</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Questions sorted by who can answer: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="An honest answer when you do not have it: quoted from the worked example" width="470">
 
-Each question maps to a sourced answer or goes on a list of open points, and nothing is answered by guess.
+Forty questions, each with where to look, both true answers and the cheapest step to close the gap.
+
+<br clear="all">
+
+<h3>It says what ships today</h3>
+
+<img align="right" src="assets/row-2.svg" alt="It says what ships today: quoted from the worked example" width="470">
+
+A missing feature is called missing, with a way round it.
 
 <br clear="all">
 
 <h3>A pilot with a stop rule</h3>
 
-<img align="right" src="assets/row-2.svg" alt="A pilot with a stop rule: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A pilot with a stop rule: quoted from the worked example" width="470">
 
 The success plan fixes the criteria, how each is measured and when to stop, before the pilot starts.
-
-<br clear="all">
-
-<h3>Success measured from the log</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Success measured from the log: quoted from the worked example" width="470">
-
-At the review each criterion is marked met or missed from the integration log, not from memory.
 
 <br clear="all">
 
@@ -79,6 +79,20 @@ The Sales Engineer agent handles the technical side of a deal with answers you c
 9. **Technical objections.** What ships today, the workaround and "not shipped" said plainly.
 
 It writes Markdown files in your project. Every technical sentence names its source.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/sales-engineer-agent
+cd sales-engineer-agent/skills/sales-engineer-agent
+python3 scripts/vendor_gap.py --repo scripts/sample-app --page scripts/sample-app/privacy.txt
+```
 
 </details>
 

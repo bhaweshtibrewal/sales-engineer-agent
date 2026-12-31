@@ -1,7 +1,7 @@
 {
   "name": "sales-engineer-agent",
   "description": "Use when a deal needs a technical answer: filling in a security questionnaire, answering where data is stored or whether you hold SOC 2 when you do not, planning tomorrow's demo for a buyer who uses Slack and Jira, checking whether their tool can connect to yours and what counts as proof or setting up a new trial. Also for a pilot success plan, an RFP intake, a reply to a technical objection that says only what ships today and a check of the vendors in your code against your privacy page. Has 40 security questions with honest answers for a small product. Not for call briefs and follow-ups (use account-executive-agent) or the security review itself (use security-lead-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

@@ -2,6 +2,12 @@
 
 All notable changes to Sales Engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Sales Engineer: answer a buyer's hard questions honestly". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: the crew's hub refused v0.5.0, because the sample app held a file whose name starts with a dot. It is `env.example` in the skill now and the script puts the dot back in a temporary copy.

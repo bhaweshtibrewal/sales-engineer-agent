@@ -19,23 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Sales Engineer Agent** is a free, open-source AI agent skill. It plans demos, proves integrations, runs technical discovery and day-one setup and keeps a sourced security answer bank for questionnaires. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Sales Engineer Agent** is a free, open-source AI agent skill. It gives forty security questions an honest answer and compares the vendors in your code with your privacy page. It also plans demos, proves integrations, runs technical discovery and day-one setup and keeps a sourced security answer bank for questionnaires. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**A buyer sends a security form and you have no SOC 2. What do you answer?** Forty questions come with where to look in your
-own code, an honest answer when you have it, an honest answer when you do not and the cheapest step that closes the gap.
-And before you point at your privacy page:
-
-```text
-$ python3 scripts/vendor_gap.py --repo scripts/sample-app --page scripts/sample-app/privacy.txt
-IN YOUR CODE, NOT ON YOUR PAGE
-  Google Analytics     usually gets: what visitors do. Seen in index.html
-  OpenAI               usually gets: what users type. Seen in package.json
-  PostHog              usually gets: what users do. Seen in package.json
-```
-
-Shortened. It never opens a real `.env` file and never prints a value. Run it inside `skills/sales-engineer-agent/`.
 
 <h3>Questions sorted by who can answer</h3>
 
@@ -65,6 +51,20 @@ At the review each criterion is marked met or missed from the integration log, n
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**A buyer sends a security form and you have no SOC 2. What do you answer?** Forty questions come with where to look in your
+own code, an honest answer when you have it, an honest answer when you do not and the cheapest step that closes the gap.
+And before you point at your privacy page:
+
+```text
+$ python3 scripts/vendor_gap.py --repo scripts/sample-app --page scripts/sample-app/privacy.txt
+IN YOUR CODE, NOT ON YOUR PAGE
+  Google Analytics     usually gets: what visitors do. Seen in index.html
+  OpenAI               usually gets: what users type. Seen in package.json
+  PostHog              usually gets: what users do. Seen in package.json
+```
+
+Shortened. It never opens a real `.env` file and never prints a value. Run it inside `skills/sales-engineer-agent/`.
 
 The Sales Engineer agent handles the technical side of a deal with answers you can trace.
 
@@ -201,7 +201,7 @@ mkdir -p ~/.agents/skills && cp -R sales-engineer-agent/skills/sales-engineer-ag
 
 ### What is Sales Engineer Agent?
 
-Sales Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans demos, proves integrations, runs technical discovery and day-one setup and keeps a sourced security answer bank for questionnaires.
+Sales Engineer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It gives forty security questions an honest answer and compares the vendors in your code with your privacy page. It also plans demos, proves integrations, runs technical discovery and day-one setup and keeps a sourced security answer bank for questionnaires.
 
 ### Is Sales Engineer Agent a Claude skill?
 

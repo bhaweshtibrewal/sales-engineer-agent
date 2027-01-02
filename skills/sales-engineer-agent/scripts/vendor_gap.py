@@ -58,7 +58,7 @@ Mailchimp | mail addresses | @mailchimp/* mailchimp-marketing | MAILCHIMP_ | lis
 Brevo | mail addresses | @getbrevo/* sib-api-v3-sdk | BREVO_ SENDINBLUE_ | api.brevo.com | sendinblue
 Loops | mail addresses | loops | LOOPS_ | app.loops.so | loops.so
 Twilio | phone numbers and texts | twilio @twilio/* | TWILIO_ | api.twilio.com |
-Sentry | errors, often with user data | @sentry/* sentry-sdk sentry-ruby | SENTRY_ NEXT_PUBLIC_SENTRY_ | sentry.io |
+Sentry | errors, often with user data | @sentry/* sentry-sdk sentry-ruby sentry-go | SENTRY_ NEXT_PUBLIC_SENTRY_ | sentry.io |
 Datadog | logs | dd-trace ddtrace @datadog/* | DD_API_ DATADOG_ | datadoghq.com |
 LogRocket | recordings of screens | logrocket | LOGROCKET_ | cdn.logrocket.io |
 PostHog | what users do | posthog-js posthog-node posthog | POSTHOG_ NEXT_PUBLIC_POSTHOG_ VITE_POSTHOG_ | posthog.com |
@@ -85,6 +85,8 @@ HOSTING = {"vercel.json": "Vercel", "wrangler.toml": "Cloudflare", "wrangler.jso
 SKIP = {".git", "node_modules", "vendor", "dist", "build", "out", ".next", ".venv", "venv", "__pycache__", "coverage", "target", ".turbo", ".vercel", ".wrangler"}
 SOURCE = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte", ".astro", ".html", ".py", ".rb", ".php", ".go"}
 ENV_NAMES = {".env.example", ".env.sample", ".env.template"}
+# names that are also ordinary words ("we can resend the mail"): on the page only Resend, RESEND or resend.com counts
+WORDS = {"resend", "segment", "loops", "render", "replicate", "clarity", "crisp", "clerk", "neon", "plausible", "amplitude", "railway"}
 LISTS = {"pyproject.toml", "Pipfile", "Gemfile", "go.mod"}
 
 
@@ -99,6 +101,9 @@ def packages(path, text):
             part = data.get(key) or {}
             found |= set(part) if isinstance(part, dict) else set()
         return {x.split("/", 1)[1] if path.name == "composer.json" and "/" in x else x for x in found}
+    if path.name == "go.mod":  # github.com/openai/openai-go v0.1.0 gives openai-go and openai
+        mods = re.findall(r"^\s*(?:require\s+)?[\w.-]+/[\w.-]+/([\w.-]+)\S*\s+v\d(?!.*// indirect)", text.lower(), re.M)
+        return set(mods) | {re.sub(r"^go-|(-sdk)?-go$", "", m) for m in mods}
     lines = (line.split("#", 1)[0] for line in text.splitlines())
     return {m.lower() for line in lines for m in re.findall(r"(?<![\w./-])[A-Za-z][\w.-]*", line)}
 
@@ -124,7 +129,7 @@ def scan(root):
             try:
                 if path.stat().st_size > 2_000_000:
                     raise ValueError
-                text = path.read_text(encoding="utf-8")
+                text = path.read_text(encoding="utf-8-sig")
                 have = packages(path, text) if is_list else set()
             except (OSError, ValueError):  # broken JSON and wrong encodings are ValueErrors too
                 unread.append(rel)
@@ -139,12 +144,19 @@ def scan(root):
     return found, unread, n
 
 
+def says(word, text):
+    """True when the page names this company."""
+    if word.lower() in WORDS:
+        return re.search(rf"(?<!\w)(?:{word.capitalize()}(?!\w)|{word.upper()}(?!\w)|{word.lower()}\.[a-z]{{2}})", text)
+    return re.search(rf"(?i)(?<!\w){re.escape(word)}(?!\w)", text)
+
+
 def on_page(text):
-    text = re.sub(r"(?is)<(script|style)\b.*?</\1>|<[^>]+>", " ", text)
-    text = " ".join(html.unescape(text).lower().split())
+    text = re.sub(r"(?is)<!--.*?-->|<(script|style)\b.*?</\1>|<[^>]+>", " ", text)
+    text = " ".join(html.unescape(text).split())
     names = {v[0]: [v[0]] + [x.strip() for x in v[5].split(",") if x.strip()] for v in VENDORS}
     names.update({v: [v] for v in HOSTING.values() if v not in names})
-    return {v for v, words in names.items() if any(re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", text) for w in words)}, text
+    return {v for v, words in names.items() if any(says(w, text) for w in words)}, text
 
 
 def sample():

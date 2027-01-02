@@ -73,3 +73,27 @@ def test_only_visible_text_counts_as_named():
 def test_developer_tools_and_installed_packages_do_not_count():
     rc, out, _ = run({"package.json": '{"dependencies":{"stripe":"1"},"devDependencies":{"openai":"1"}}', "node_modules/x/package.json": '{"dependencies":{"twilio":"1"}}'})
     assert rc == 0 and "OpenAI" not in out and "Twilio" not in out
+
+
+def test_go_modules_are_read():
+    mod = "module example.com/app\n\nrequire github.com/getsentry/sentry-go v0.30.0\n\nrequire (\n\tgithub.com/stripe/stripe-go/v76 v76.1.0\n\tgithub.com/aws/aws-sdk-go-v2/service/s3 v1.30.0\n\tgithub.com/openai/openai-go v0.1.0\n\tgithub.com/twilio/twilio-go v1.2.0 // indirect\n)\n"
+    rc, out, _ = run({"go.mod": mod})
+    gap = out.split("ON BOTH")[0]
+    assert rc == 1 and all(x in gap for x in ("Amazon Web Services", "OpenAI", "Sentry")) and "Stripe" in out.split("ON BOTH")[1] and "Twilio" not in out
+
+
+def test_an_ordinary_word_on_the_page_is_not_the_vendor():
+    files = {"package.json": '{"dependencies":{"resend":"1","@segment/analytics-next":"1"}}', "render.yaml": ""}
+    rc, out, _ = run(files, PAGE + "We can resend the email. We segment visitors by country and render pages on a server.")
+    assert rc == 1 and all(x in out.split("ON YOUR PAGE, NOT SEEN")[0] for x in ("  Resend ", "  Segment ", "  Render "))
+    assert run(files, PAGE + "Mail goes through Resend, usage to segment.com. RENDER hosts the app.")[0] == 0
+
+
+def test_a_commented_out_vendor_is_not_on_the_page():
+    rc, out, _ = run({"package.json": '{"dependencies":{"openai":"1"}}'}, PAGE + "<!-- <p>OpenAI gets what you type</p> -->")
+    assert rc == 1 and "OpenAI" in out.split("ON YOUR PAGE, NOT SEEN")[0]
+
+
+def test_an_env_example_saved_on_windows_keeps_its_first_name():
+    rc, out, _ = run({".env.example": b"\xef\xbb\xbfOPENAI_API_KEY=\r\n"})
+    assert rc == 1 and "OpenAI" in out

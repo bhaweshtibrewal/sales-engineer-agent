@@ -2,6 +2,13 @@
 
 All notable changes to Sales Engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- `vendor_gap.py` now reads the vendors in `go.mod`. Before, it found none of them and said there was no gap.
+- An ordinary word on your privacy page no longer counts as a vendor. "We can resend the email" hid a missing Resend. The same held for Segment, Render, Clerk and eight more names. For these names the page must say Resend, RESEND or resend.com.
+- A vendor that stands only in a hidden comment of the page is now reported as missing.
+- The first name in an `.env.example` saved with a byte order mark is no longer skipped.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
